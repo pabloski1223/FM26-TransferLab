@@ -5,7 +5,7 @@
 
 [English](#english) · [Polski](#polski) · [⬇ Download / Pobierz](../../releases/latest)
 
-> **Public beta / publiczna beta: 0.9.60.** Back up your save first. / Najpierw zrób kopię zapisu gry.
+> **Public beta / publiczna beta: 0.9.61.** Back up your save first. / Najpierw zrób kopię zapisu gry.
 
 ---
 
