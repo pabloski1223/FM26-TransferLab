@@ -27,19 +27,53 @@ It affects offers for **your** players. If you tag a player For sale, the mod ca
 - Football Manager 26 on Windows from **Steam, version 26.3.2**. Epic, Game Pass and Mac have not been tested.
 - **BepInEx 6 (Unity IL2CPP, win-x64)**. The mod is built and tested with build **6.0.0-be.755**.
 
-BepInEx is a separate project by other authors and is **not included** here. Get it from the [official BepInEx builds](https://builds.bepinex.dev/projects/bepinex_be): find build 755 and download `BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.755…zip`.
+BepInEx is the small loader that lets the game run mods. It is a separate project by other authors and is **not included** here. Step 1 shows how to get it.
 
 ### Install
 
-1. Close the game and back up your save.
-2. **BepInEx, if you do not have it yet:** extract its zip into the game folder, so that `winhttp.dll` sits next to `fm.exe`. Start the game once and wait. The first start can take a few minutes. Then close the game.
-   To find the game folder in Steam: right-click FM26 → Manage → Browse local files.
-3. Download the mod zip from [Releases](../../releases/latest) and extract it into the same folder. You should get:
+**Before you start:** close the game and back up your save.
+
+#### Step 1. Install BepInEx (only once)
+
+Already have a `BepInEx` folder and a `winhttp.dll` file next to `fm.exe`? Skip to step 2.
+
+1. **Download BepInEx:** [click here, the download starts straight away](https://builds.bepinex.dev/projects/bepinex_be/755/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.755%2B3fab71a.zip). This is build 755, the one the mod was tested with.
+2. **Open the game folder.** In Steam, right-click Football Manager 26 → **Manage** → **Browse local files**. You are in the right place if you can see `fm.exe`.
+3. **Unpack it.** Open the downloaded zip, select **everything** inside (Ctrl+A) and drag it into the game folder.
+4. **Check.** Next to `fm.exe` you should now have:
    ```
-   Football Manager 26\BepInEx\plugins\FM26.TransferLab\   (three DLL files)
+   Football Manager 26\
+     fm.exe
+     winhttp.dll          <- new
+     doorstop_config.ini  <- new
+     BepInEx\             <- new folder
+     dotnet\              <- new folder
    ```
-4. Start the game, load your career and press **F6**. Click **PL** at the top of the panel to switch to English.
-5. **The mod starts switched off.** Pick a level in the MARKET tab and press Continue for at least one day.
+5. **Start the game once and wait.** A black window with text appears. That is normal. The first start can take a few minutes, so do not close it. When you reach the main menu, quit the game.
+
+#### Step 2. Install the mod
+
+1. Download `FM26_TransferLab_….zip` from [Releases](../../releases/latest).
+2. Unpack it the same way, into the same game folder. If Windows asks to merge or replace, say yes.
+3. **Check.** You should have three DLL files here:
+   ```
+   Football Manager 26\BepInEx\plugins\FM26.TransferLab\
+   ```
+
+#### Step 3. Turn it on
+
+1. Start the game, load your career and press **F6**. Click **PL** at the top of the panel to switch to English.
+2. **The mod starts switched off.** Pick a level in the MARKET tab and press Continue for at least one day. Done!
+
+#### Something went wrong?
+
+| Problem | Fix |
+|---|---|
+| No black window, nothing changed | The files are one folder too deep. `winhttp.dll` must be right next to `fm.exe`, not in a subfolder |
+| Black window, but F6 does nothing | Load a career first. Then check the three DLL files from step 2 |
+| The first start takes very long | Give it up to 10 minutes. It needs internet the first time |
+| The game froze after you clicked the black window | Click that window and press Enter |
+| Wrong download | You need the file with **IL2CPP-win-x64** in its name, not Mono and not x86 |
 
 ### Update
 
@@ -115,19 +149,53 @@ Mod dotyczy ofert za **Twoich** piłkarzy. Gdy oznaczysz kogoś SPRZEDAJ, mod mo
 - Football Manager 26 na Windows ze **Steam, wersja 26.3.2**. Epic, Game Pass i Mac nie były sprawdzane.
 - **BepInEx 6 (Unity IL2CPP, win-x64)**. Mod powstał i był sprawdzany na wersji **6.0.0-be.755**.
 
-BepInEx to osobny projekt innych autorów i **nie ma go w tej paczce**. Pobierz go z [oficjalnej strony BepInEx](https://builds.bepinex.dev/projects/bepinex_be): znajdź wersję 755 i plik `BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.755…zip`.
+BepInEx to mały program, dzięki któremu gra może uruchamiać mody. To osobny projekt innych autorów i **nie ma go w tej paczce**. Krok 1 pokazuje, jak go zdobyć.
 
 ### Instalacja
 
-1. Zamknij grę i zrób kopię zapisu.
-2. **BepInEx, jeśli jeszcze go nie masz:** rozpakuj jego zip do folderu gry, tak żeby `winhttp.dll` leżał obok `fm.exe`. Uruchom grę raz i poczekaj, bo pierwszy start może potrwać kilka minut. Potem zamknij grę.
-   Folder gry w Steam: prawy klik na FM26 → Zarządzaj → Przeglądaj pliki lokalne.
-3. Pobierz zip moda z [Releases](../../releases/latest) i rozpakuj go do tego samego folderu. Ma wyjść:
+**Zanim zaczniesz:** zamknij grę i zrób kopię zapisu.
+
+#### Krok 1. Zainstaluj BepInEx (tylko raz)
+
+Masz już folder `BepInEx` i plik `winhttp.dll` obok `fm.exe`? Przejdź do kroku 2.
+
+1. **Pobierz BepInEx:** [kliknij tutaj, pobieranie zacznie się od razu](https://builds.bepinex.dev/projects/bepinex_be/755/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.755%2B3fab71a.zip). To wersja 755, na której mod był sprawdzany.
+2. **Otwórz folder gry.** W Steam kliknij prawym przyciskiem Football Manager 26 → **Zarządzaj** → **Przeglądaj pliki lokalne**. Jesteś w dobrym miejscu, jeśli widzisz `fm.exe`.
+3. **Rozpakuj.** Otwórz pobrany zip, zaznacz **wszystko** w środku (Ctrl+A) i przeciągnij do folderu gry.
+4. **Sprawdź.** Obok `fm.exe` powinny teraz być:
    ```
-   Football Manager 26\BepInEx\plugins\FM26.TransferLab\   (trzy pliki DLL)
+   Football Manager 26\
+     fm.exe
+     winhttp.dll          <- nowe
+     doorstop_config.ini  <- nowe
+     BepInEx\             <- nowy folder
+     dotnet\              <- nowy folder
    ```
-4. Uruchom grę, wczytaj karierę i naciśnij **F6**.
-5. **Mod startuje wyłączony.** Wybierz poziom w zakładce RYNEK i kliknij „Kontynuuj” choć jeden dzień.
+5. **Uruchom grę raz i poczekaj.** Pojawi się czarne okno z tekstem. Tak ma być. Pierwszy start może potrwać kilka minut, więc go nie zamykaj. Gdy zobaczysz menu główne, wyłącz grę.
+
+#### Krok 2. Zainstaluj moda
+
+1. Pobierz `FM26_TransferLab_….zip` z [Releases](../../releases/latest).
+2. Rozpakuj go tak samo, do tego samego folderu gry. Gdy Windows zapyta o scalenie albo zastąpienie, zgódź się.
+3. **Sprawdź.** Tutaj powinny być trzy pliki DLL:
+   ```
+   Football Manager 26\BepInEx\plugins\FM26.TransferLab\
+   ```
+
+#### Krok 3. Włącz moda
+
+1. Uruchom grę, wczytaj karierę i naciśnij **F6**.
+2. **Mod startuje wyłączony.** Wybierz poziom w zakładce RYNEK i kliknij „Kontynuuj” choć jeden dzień. Gotowe!
+
+#### Coś nie działa?
+
+| Problem | Rozwiązanie |
+|---|---|
+| Nie ma czarnego okna i nic się nie zmieniło | Pliki są o jeden folder za głęboko. `winhttp.dll` musi leżeć tuż obok `fm.exe`, a nie w podfolderze |
+| Jest czarne okno, ale F6 nic nie robi | Najpierw wczytaj karierę. Potem sprawdź trzy pliki DLL z kroku 2 |
+| Pierwszy start trwa bardzo długo | Daj mu do 10 minut. Za pierwszym razem potrzebuje internetu |
+| Gra zamarła po kliknięciu w czarne okno | Kliknij to okno i naciśnij Enter |
+| Pobrał się zły plik | Potrzebujesz pliku z **IL2CPP-win-x64** w nazwie, a nie Mono ani x86 |
 
 ### Aktualizacja
 
