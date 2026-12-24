@@ -5,7 +5,7 @@
 
 [English](#english) · [Polski](#polski) · [⬇ Download / Pobierz](../../releases/latest)
 
-> **Public beta / publiczna beta: 0.9.70.** Back up your save first. / Najpierw zrób kopię zapisu gry.
+> **Public beta / publiczna beta: 0.9.93.** Back up your save first. / Najpierw zrób kopię zapisu gry.
 https://www.patreon.com/cw/Pawelkubinski
 ---
 
@@ -20,7 +20,7 @@ In FM26 a player in great form often gets no offers at all. This mod changes how
 - You choose how generous the market is, from "off" to "unleashed".
 - Tags in the panel and lists in FM stay in sync, both ways.
 
-It affects offers for **your** players. It does not force a player to agree to a move.
+It affects offers for **your** players. If you tag a player For sale, the mod can also make him more willing to leave (see the modes below).
 
 ### What you need
 
@@ -41,6 +41,10 @@ BepInEx is a separate project by other authors and is **not included** here. Get
 4. Start the game, load your career and press **F6**. Click **PL** at the top of the panel to switch to English.
 5. **The mod starts switched off.** Pick a level in the MARKET tab and press Continue for at least one day.
 
+### Update
+
+Close the game, back up your save and extract the new zip over the old files. Your settings and tags stay. Do not delete `BepInEx\config`.
+
 ### How to use it
 
 | Level | What to expect |
@@ -54,6 +58,16 @@ BepInEx is a separate project by other authors and is **not included** here. Get
 
 **Regular players** (poor form, 0–39 points) have their own switch: Off, Mild, Active, Hyper.
 
+The same switch decides how easily **any player tagged For sale** agrees to a club once you accept its offer:
+
+| Mode | For sale player |
+|---|---|
+| Off, Mild | Decides for himself, as in the normal game |
+| Active | Can break off talks once, then agrees to the next club |
+| Hyper | Agrees straight away |
+
+Too low a wage or league rules can still stop a move, and some players may get no offers at all.
+
 **Tags** in the SQUAD tab:
 
 | Tag | Effect |
@@ -63,13 +77,15 @@ BepInEx is a separate project by other authors and is **not included** here. Get
 | Untouchable | The mod does not help clubs buy him |
 
 **Tips**
+- Answer all waiting offers. A player usually leaves only when no other offer for him is waiting.
+- In the OFFERS tab, offers from clubs the player wants to join are at the top. If he refuses a club, more money will not change that. Tag him For sale and use Active or Hyper if you want him gone.
 - Do not go on holiday while you wait for offers: the game may answer them for you.
 - If the agent asks for a payoff to complete the deal, refusing it can end the transfer. That is a normal FM mechanic.
 
 ### Known limits
 
 - After a game update the mod may stop working until it is updated. It is meant to switch itself off and say so in the panel.
-- Most testing was done on a few saves. The newest changes, stronger Active and Hyper modes for regular players, have passed automated tests but have not been checked in a career yet.
+- Most testing was done on a few saves, in the summer window and on level 3. The winter window was checked only briefly, and several seasons in a row have not been checked.
 
 ### Problems and uninstalling
 
@@ -77,7 +93,7 @@ BepInEx is a separate project by other authors and is **not included** here. Get
 - **Reporting a bug:** open an [issue](../../issues) and attach `BepInEx\LogOutput.log` and the file from the panel's "Report" button. Look inside first, they can contain your Windows account name.
 - **Uninstall:** remove the tags in the panel if you do not want players to stay listed, close the game and delete `BepInEx\plugins\FM26.TransferLab`.
 
-The mod sends nothing over the internet. It writes its logs only to `FM26_TransferLab_Logs` in the game folder (about 300 MB at most).
+The mod sends nothing over the internet. It writes its logs only to `FM26_TransferLab_Logs` in the game folder (about 300 MB).
 
 ---
 
@@ -92,7 +108,7 @@ W FM26 piłkarz w świetnej formie często nie dostaje żadnych ofert. Mod zmien
 - Sam wybierasz, jak hojny jest rynek: od wyłączonego po „bez hamulców”.
 - Oznaczenia w panelu i listy w FM zgadzają się ze sobą w obie strony.
 
-Mod dotyczy ofert za **Twoich** piłkarzy. Nie zmusza piłkarza do przejścia.
+Mod dotyczy ofert za **Twoich** piłkarzy. Gdy oznaczysz kogoś SPRZEDAJ, mod może też sprawić, że chętniej odejdzie (patrz tryby niżej).
 
 ### Czego potrzebujesz
 
@@ -113,6 +129,10 @@ BepInEx to osobny projekt innych autorów i **nie ma go w tej paczce**. Pobierz 
 4. Uruchom grę, wczytaj karierę i naciśnij **F6**.
 5. **Mod startuje wyłączony.** Wybierz poziom w zakładce RYNEK i kliknij „Kontynuuj” choć jeden dzień.
 
+### Aktualizacja
+
+Zamknij grę, zrób kopię zapisu i rozpakuj nowy zip na stare pliki. Ustawienia i oznaczenia zostają. Nie usuwaj `BepInEx\config`.
+
 ### Obsługa
 
 | Poziom | Czego się spodziewać |
@@ -126,6 +146,16 @@ BepInEx to osobny projekt innych autorów i **nie ma go w tej paczce**. Pobierz 
 
 **Zwykli piłkarze** (słaba forma, 0–39 punktów) mają osobny przełącznik: Wyłączona, Łagodna, Aktywna, Hyper.
 
+Ten sam przełącznik decyduje, jak łatwo **każdy piłkarz oznaczony SPRZEDAJ** zgodzi się na klub, którego ofertę przyjmiesz:
+
+| Tryb | Piłkarz z oznaczeniem SPRZEDAJ |
+|---|---|
+| Wyłączona, Łagodna | Decyduje sam, jak w zwykłej grze |
+| Aktywna | Może raz zerwać rozmowy, a na następny klub się godzi |
+| Hyper | Godzi się od razu |
+
+Za niska pensja albo zasady ligi dalej mogą zatrzymać transfer, a część piłkarzy może nie dostać żadnej oferty.
+
 **Oznaczenia** w zakładce KADRA:
 
 | Oznaczenie | Skutek |
@@ -135,13 +165,15 @@ BepInEx to osobny projekt innych autorów i **nie ma go w tej paczce**. Pobierz 
 | NIETYKALNY | Mod nie pomaga klubom go kupić |
 
 **Wskazówki**
+- Odpowiadaj na wszystkie czekające oferty. Piłkarz zwykle odchodzi dopiero wtedy, gdy nie czeka już żadna inna.
+- W zakładce OFERTY na górze są kluby, do których piłkarz chce iść. Gdy klubowi odmawia, większa kwota tego nie zmieni. Jeśli chcesz się go pozbyć, oznacz go SPRZEDAJ i ustaw tryb Aktywna albo Hyper.
 - Nie jedź na urlop, gdy czekasz na oferty: gra może odpowiedzieć na nie za Ciebie.
 - Gdy agent prosi o odprawę, żeby dopiąć transfer, odmowa może go zerwać. To zwykła mechanika FM.
 
 ### Znane ograniczenia
 
 - Po aktualizacji gry mod może przestać działać, dopóki sam nie zostanie zaktualizowany. Powinien się wtedy wyłączyć i napisać o tym w panelu.
-- Większość testów była na kilku zapisach. Najnowsze zmiany, czyli mocniejsze tryby Aktywna i Hyper dla zwykłych piłkarzy, przeszły testy automatyczne, ale nie były jeszcze sprawdzone w karierze.
+- Większość testów była na kilku zapisach, w letnim oknie i na poziomie 3. Zimowe okno sprawdziliśmy tylko krótko, a kilku sezonów z rzędu wcale.
 
 ### Problemy i odinstalowanie
 
@@ -149,7 +181,7 @@ BepInEx to osobny projekt innych autorów i **nie ma go w tej paczce**. Pobierz 
 - **Zgłaszanie błędu:** otwórz [issue](../../issues) i dołącz `BepInEx\LogOutput.log` oraz plik z przycisku „Raport”. Zajrzyj do nich najpierw, mogą zawierać nazwę Twojego konta Windows.
 - **Odinstalowanie:** zdejmij oznaczenia w panelu, jeśli piłkarze nie mają zostać na listach, zamknij grę i usuń `BepInEx\plugins\FM26.TransferLab`.
 
-Mod niczego nie wysyła do internetu. Zapisuje logi tylko w folderze `FM26_TransferLab_Logs` w folderze gry (najwyżej ok. 300 MB).
+Mod niczego nie wysyła do internetu. Zapisuje logi tylko w folderze `FM26_TransferLab_Logs` w folderze gry (ok. 300 MB).
 
 ---
 
