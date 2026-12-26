@@ -5,7 +5,7 @@
 
 [English](#english) · [Polski](#polski) · [⬇ Download / Pobierz](../../releases/latest)
 
-> **Public beta / publiczna beta: 0.9.93.** Back up your save first. / Najpierw zrób kopię zapisu gry.
+> **Public beta / publiczna beta: 0.9.105.** Back up your save first. / Najpierw zrób kopię zapisu gry.
 https://www.patreon.com/cw/Pawelkubinski
 ---
 
@@ -32,6 +32,19 @@ BepInEx is the small loader that lets the game run mods. It is a separate projec
 ### Install
 
 **Before you start:** close the game and back up your save.
+
+#### The easy way: the installer
+
+1. Download the zip from [Releases](../../releases/latest) and extract **all of it** to any folder, for example your desktop.
+2. Double-click **`INSTALUJ - INSTALL.cmd`**. It finds the game, downloads BepInEx from its authors if you do not have it, and installs the mod.
+3. Start the game and wait. The first start can take a few minutes and a black window with text is normal.
+4. Load your career, press **F6** and pick a level in the MARKET tab. The mod starts switched off.
+
+**Windows may show a warning**, because the installer is not signed with a paid certificate. Click *More info* → *Run anyway*. It is plain text: open `instalator\instalator.ps1` in Notepad first if you want to see what it does. It never touches your saves or other mods.
+
+#### Prefer to do it by hand?
+
+<details><summary>Manual steps</summary>
 
 #### Step 1. Install BepInEx (only once)
 
@@ -75,9 +88,11 @@ Already have a `BepInEx` folder and a `winhttp.dll` file next to `fm.exe`? Skip 
 | The game froze after you clicked the black window | Click that window and press Enter |
 | Wrong download | You need the file with **IL2CPP-win-x64** in its name, not Mono and not x86 |
 
+</details>
+
 ### Update
 
-Close the game, back up your save and extract the new zip over the old files. Your settings and tags stay. Do not delete `BepInEx\config`.
+Close the game, back up your save, extract the new zip to any folder and run **`INSTALUJ - INSTALL.cmd`**. You can also extract it over the old files by hand. Your settings and tags stay. Do not delete `BepInEx\config`.
 
 ### How to use it
 
@@ -92,15 +107,15 @@ Close the game, back up your save and extract the new zip over the old files. Yo
 
 **Regular players** (poor form, 0–39 points) have their own switch: Off, Mild, Active, Hyper.
 
-The same switch decides how easily **any player tagged For sale** agrees to a club once you accept its offer:
+A separate switch, **For sale / Loan**, decides what a player **you tagged yourself** does once you accept an offer for him:
 
-| Mode | For sale player |
+| Setting | Tagged player |
 |---|---|
-| Off, Mild | Decides for himself, as in the normal game |
-| Active | Can break off talks once, then agrees to the next club |
-| Hyper | Agrees straight away |
+| Decides himself | As in the normal game, he can refuse |
+| Refuses once | He can break off talks once. After that, or once three clubs have made offers, he agrees to the next one |
+| Agrees | Agrees straight away, even a star |
 
-Too low a wage or league rules can still stop a move, and some players may get no offers at all.
+Until you click it, it follows the regular players switch. Too low a wage or league rules can still stop a move, and some players may get no offers at all.
 
 **Tags** in the SQUAD tab:
 
@@ -112,20 +127,21 @@ Too low a wage or league rules can still stop a move, and some players may get n
 
 **Tips**
 - Answer all waiting offers. A player usually leaves only when no other offer for him is waiting.
-- In the OFFERS tab, offers from clubs the player wants to join are at the top. If he refuses a club, more money will not change that. Tag him For sale and use Active or Hyper if you want him gone.
+- In the OFFERS tab, offers from clubs the player wants to join are at the top. If he refuses a club, more money will not change that. Tag him For sale and choose Refuses once or Agrees if you want him gone.
+- The **Report** button also saves a simple page with your sales and loans from this window. You will find it in `FM26_TransferLab_Logs\Reports`.
 - Do not go on holiday while you wait for offers: the game may answer them for you.
 - If the agent asks for a payoff to complete the deal, refusing it can end the transfer. That is a normal FM mechanic.
 
 ### Known limits
 
 - After a game update the mod may stop working until it is updated. It is meant to switch itself off and say so in the panel.
-- Most testing was done on a few saves, in the summer window and on level 3. The winter window was checked only briefly, and several seasons in a row have not been checked.
+- Most testing was done on a few saves and in the summer window. The winter window was checked several times, but on one save. Several seasons in a row have not been checked.
 
 ### Problems and uninstalling
 
 - **F6 does nothing:** check that the three DLL files are in the folder shown above and that BepInEx is installed.
 - **Reporting a bug:** open an [issue](../../issues) and attach `BepInEx\LogOutput.log` and the file from the panel's "Report" button. Look inside first, they can contain your Windows account name.
-- **Uninstall:** remove the tags in the panel if you do not want players to stay listed, close the game and delete `BepInEx\plugins\FM26.TransferLab`.
+- **Uninstall:** remove the tags in the panel if you do not want players to stay listed, close the game and run `ODINSTALUJ - UNINSTALL.cmd`, or delete `BepInEx\plugins\FM26.TransferLab`.
 
 The mod sends nothing over the internet. It writes its logs only to `FM26_TransferLab_Logs` in the game folder (about 300 MB).
 
@@ -154,6 +170,19 @@ BepInEx to mały program, dzięki któremu gra może uruchamiać mody. To osobny
 ### Instalacja
 
 **Zanim zaczniesz:** zamknij grę i zrób kopię zapisu.
+
+#### Najprościej: instalator
+
+1. Pobierz zip z [Releases](../../releases/latest) i rozpakuj **całość** do dowolnego folderu, np. na pulpit.
+2. Kliknij dwa razy **`INSTALUJ - INSTALL.cmd`**. Sam znajdzie grę, pobierze BepInEx od jego autorów, jeśli go nie masz, i wgra moda.
+3. Uruchom grę i poczekaj. Pierwszy start może potrwać kilka minut, a czarne okno z tekstem jest normalne.
+4. Wczytaj karierę, naciśnij **F6** i wybierz poziom w zakładce RYNEK. Mod startuje wyłączony.
+
+**Windows może pokazać ostrzeżenie**, bo instalator nie jest podpisany płatnym certyfikatem. Kliknij *Więcej informacji* → *Uruchom mimo to*. To zwykły tekst: możesz najpierw otworzyć `instalator\instalator.ps1` w Notatniku i zobaczyć, co robi. Nie rusza zapisów gry ani innych modów.
+
+#### Wolisz ręcznie?
+
+<details><summary>Instalacja krok po kroku</summary>
 
 #### Krok 1. Zainstaluj BepInEx (tylko raz)
 
@@ -197,9 +226,11 @@ Masz już folder `BepInEx` i plik `winhttp.dll` obok `fm.exe`? Przejdź do kroku
 | Gra zamarła po kliknięciu w czarne okno | Kliknij to okno i naciśnij Enter |
 | Pobrał się zły plik | Potrzebujesz pliku z **IL2CPP-win-x64** w nazwie, a nie Mono ani x86 |
 
+</details>
+
 ### Aktualizacja
 
-Zamknij grę, zrób kopię zapisu i rozpakuj nowy zip na stare pliki. Ustawienia i oznaczenia zostają. Nie usuwaj `BepInEx\config`.
+Zamknij grę, zrób kopię zapisu, rozpakuj nowy zip do dowolnego folderu i kliknij **`INSTALUJ - INSTALL.cmd`**. Możesz też ręcznie rozpakować go na stare pliki. Ustawienia i oznaczenia zostają. Nie usuwaj `BepInEx\config`.
 
 ### Obsługa
 
@@ -214,15 +245,15 @@ Zamknij grę, zrób kopię zapisu i rozpakuj nowy zip na stare pliki. Ustawienia
 
 **Zwykli piłkarze** (słaba forma, 0–39 punktów) mają osobny przełącznik: Wyłączona, Łagodna, Aktywna, Hyper.
 
-Ten sam przełącznik decyduje, jak łatwo **każdy piłkarz oznaczony SPRZEDAJ** zgodzi się na klub, którego ofertę przyjmiesz:
+Osobny przełącznik **SPRZEDAJ/WYPOŻYCZ** decyduje, co zrobi piłkarz, **którego sam oznaczysz**, gdy przyjmiesz za niego ofertę:
 
-| Tryb | Piłkarz z oznaczeniem SPRZEDAJ |
+| Ustawienie | Oznaczony piłkarz |
 |---|---|
-| Wyłączona, Łagodna | Decyduje sam, jak w zwykłej grze |
-| Aktywna | Może raz zerwać rozmowy, a na następny klub się godzi |
-| Hyper | Godzi się od razu |
+| Decyduje sam | Jak w zwykłej grze, może odmówić |
+| Raz odmówi | Może raz zerwać rozmowy. Potem, albo gdy oferty złożyły już trzy kluby, godzi się na następny |
+| Godzi się | Zgadza się od razu, także gwiazda |
 
-Za niska pensja albo zasady ligi dalej mogą zatrzymać transfer, a część piłkarzy może nie dostać żadnej oferty.
+Dopóki go nie klikniesz, działa tak jak przełącznik zwykłych piłkarzy. Za niska pensja albo zasady ligi dalej mogą zatrzymać transfer, a część piłkarzy może nie dostać żadnej oferty.
 
 **Oznaczenia** w zakładce KADRA:
 
@@ -234,20 +265,21 @@ Za niska pensja albo zasady ligi dalej mogą zatrzymać transfer, a część pi�
 
 **Wskazówki**
 - Odpowiadaj na wszystkie czekające oferty. Piłkarz zwykle odchodzi dopiero wtedy, gdy nie czeka już żadna inna.
-- W zakładce OFERTY na górze są kluby, do których piłkarz chce iść. Gdy klubowi odmawia, większa kwota tego nie zmieni. Jeśli chcesz się go pozbyć, oznacz go SPRZEDAJ i ustaw tryb Aktywna albo Hyper.
+- W zakładce OFERTY na górze są kluby, do których piłkarz chce iść. Gdy klubowi odmawia, większa kwota tego nie zmieni. Jeśli chcesz się go pozbyć, oznacz go SPRZEDAJ i wybierz „Raz odmówi” albo „Godzi się”.
+- Przycisk **Raport** zapisuje też prostą stronę z Twoimi sprzedażami i wypożyczeniami z tego okna. Znajdziesz ją w `FM26_TransferLab_Logs\Reports`.
 - Nie jedź na urlop, gdy czekasz na oferty: gra może odpowiedzieć na nie za Ciebie.
 - Gdy agent prosi o odprawę, żeby dopiąć transfer, odmowa może go zerwać. To zwykła mechanika FM.
 
 ### Znane ograniczenia
 
 - Po aktualizacji gry mod może przestać działać, dopóki sam nie zostanie zaktualizowany. Powinien się wtedy wyłączyć i napisać o tym w panelu.
-- Większość testów była na kilku zapisach, w letnim oknie i na poziomie 3. Zimowe okno sprawdziliśmy tylko krótko, a kilku sezonów z rzędu wcale.
+- Większość testów była na kilku zapisach i w letnim oknie. Zimowe okno sprawdziliśmy kilka razy, ale na jednym zapisie, a kilku sezonów z rzędu wcale.
 
 ### Problemy i odinstalowanie
 
 - **F6 nic nie robi:** sprawdź, czy trzy pliki DLL są w folderze podanym wyżej i czy masz BepInEx.
 - **Zgłaszanie błędu:** otwórz [issue](../../issues) i dołącz `BepInEx\LogOutput.log` oraz plik z przycisku „Raport”. Zajrzyj do nich najpierw, mogą zawierać nazwę Twojego konta Windows.
-- **Odinstalowanie:** zdejmij oznaczenia w panelu, jeśli piłkarze nie mają zostać na listach, zamknij grę i usuń `BepInEx\plugins\FM26.TransferLab`.
+- **Odinstalowanie:** zdejmij oznaczenia w panelu, jeśli piłkarze nie mają zostać na listach, zamknij grę i kliknij `ODINSTALUJ - UNINSTALL.cmd` albo usuń `BepInEx\plugins\FM26.TransferLab`.
 
 Mod niczego nie wysyła do internetu. Zapisuje logi tylko w folderze `FM26_TransferLab_Logs` w folderze gry (ok. 300 MB).
 
