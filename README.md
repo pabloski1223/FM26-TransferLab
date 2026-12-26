@@ -22,12 +22,21 @@ In FM26 a player in great form often gets no offers at all. This mod changes how
 
 It affects offers for **your** players. If you tag a player For sale, the mod can also make him more willing to leave (see the modes below).
 
+### What's new in 0.9.105
+
+- One-click installer
+- A separate switch for how easily players tagged For sale or Loan agree to leave
+- More reliable tags, fairer fees and better loans
+- Normal dates in the panel and a page that sums up your transfer window
+
+All versions: [Releases](../../releases)
+
 ### What you need
 
 - Football Manager 26 on Windows from **Steam, version 26.3.2**. Epic, Game Pass and Mac have not been tested.
 - **BepInEx 6 (Unity IL2CPP, win-x64)**. The mod is built and tested with build **6.0.0-be.755**.
 
-BepInEx is the small loader that lets the game run mods. It is a separate project by other authors and is **not included** here. Step 1 shows how to get it.
+BepInEx is the small loader that lets the game run mods. It is a separate project by other authors and is **not included** here. The installer downloads it for you.
 
 ### Install
 
@@ -139,7 +148,7 @@ Until you click it, it follows the regular players switch. Too low a wage or lea
 
 ### Problems and uninstalling
 
-- **F6 does nothing:** check that the three DLL files are in the folder shown above and that BepInEx is installed.
+- **F6 does nothing:** check that the three DLL files are in `BepInEx\plugins\FM26.TransferLab` and that BepInEx is installed.
 - **Reporting a bug:** open an [issue](../../issues) and attach `BepInEx\LogOutput.log` and the file from the panel's "Report" button. Look inside first, they can contain your Windows account name.
 - **Uninstall:** remove the tags in the panel if you do not want players to stay listed, close the game and run `ODINSTALUJ - UNINSTALL.cmd`, or delete `BepInEx\plugins\FM26.TransferLab`.
 
@@ -160,12 +169,21 @@ W FM26 piłkarz w świetnej formie często nie dostaje żadnych ofert. Mod zmien
 
 Mod dotyczy ofert za **Twoich** piłkarzy. Gdy oznaczysz kogoś SPRZEDAJ, mod może też sprawić, że chętniej odejdzie (patrz tryby niżej).
 
+### Co nowego w 0.9.105
+
+- Instalator jednym kliknięciem
+- Osobny przełącznik: jak łatwo odchodzą piłkarze SPRZEDAJ i WYPOŻYCZ
+- Pewniejsze oznaczenia, uczciwsze ceny i lepsze wypożyczenia
+- Zwykłe daty w panelu i strona z podsumowaniem okna transferowego
+
+Wszystkie wersje: [Releases](../../releases)
+
 ### Czego potrzebujesz
 
 - Football Manager 26 na Windows ze **Steam, wersja 26.3.2**. Epic, Game Pass i Mac nie były sprawdzane.
 - **BepInEx 6 (Unity IL2CPP, win-x64)**. Mod powstał i był sprawdzany na wersji **6.0.0-be.755**.
 
-BepInEx to mały program, dzięki któremu gra może uruchamiać mody. To osobny projekt innych autorów i **nie ma go w tej paczce**. Krok 1 pokazuje, jak go zdobyć.
+BepInEx to mały program, dzięki któremu gra może uruchamiać mody. To osobny projekt innych autorów i **nie ma go w tej paczce**. Instalator pobierze go za Ciebie.
 
 ### Instalacja
 
@@ -277,7 +295,7 @@ Dopóki go nie klikniesz, działa tak jak przełącznik zwykłych piłkarzy. Za 
 
 ### Problemy i odinstalowanie
 
-- **F6 nic nie robi:** sprawdź, czy trzy pliki DLL są w folderze podanym wyżej i czy masz BepInEx.
+- **F6 nic nie robi:** sprawdź, czy trzy pliki DLL są w `BepInEx\plugins\FM26.TransferLab` i czy masz BepInEx.
 - **Zgłaszanie błędu:** otwórz [issue](../../issues) i dołącz `BepInEx\LogOutput.log` oraz plik z przycisku „Raport”. Zajrzyj do nich najpierw, mogą zawierać nazwę Twojego konta Windows.
 - **Odinstalowanie:** zdejmij oznaczenia w panelu, jeśli piłkarze nie mają zostać na listach, zamknij grę i kliknij `ODINSTALUJ - UNINSTALL.cmd` albo usuń `BepInEx\plugins\FM26.TransferLab`.
 
