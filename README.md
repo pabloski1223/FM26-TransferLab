@@ -5,7 +5,7 @@
 
 [English](#english) · [Polski](#polski) · [⬇ Download / Pobierz](../../releases/latest)
 
-> **Public beta / publiczna beta: 0.9.105.** Back up your save first. / Najpierw zrób kopię zapisu gry.
+> **Public beta / publiczna beta: 0.9.111.** Back up your save first. / Najpierw zrób kopię zapisu gry.
 https://www.patreon.com/cw/Pawelkubinski
 ---
 
@@ -20,14 +20,19 @@ In FM26 a player in great form often gets no offers at all. This mod changes how
 - You choose how generous the market is, from "off" to "unleashed".
 - Tags in the panel and lists in FM stay in sync, both ways.
 
-It affects offers for **your** players. If you tag a player For sale, the mod can also make him more willing to leave (see the modes below).
+It affects offers for **your** players. If you tag a player Sell, the mod can also make him more willing to leave (see the modes below).
 
-### What's new in 0.9.105
+### What's new in 0.9.111
 
-- One-click installer
-- A separate switch for how easily players tagged For sale or Loan agree to leave
-- More reliable tags, fairer fees and better loans
-- Normal dates in the panel and a page that sums up your transfer window
+- **A new panel.** Everything about one player is now in one place: who is bidding, how far above or below his value, and why other clubs said no
+- **Your colours:** two sliders change the background and the accent of the panel
+- **The Transfer Gazette:** a newspaper front page about your transfer window, ready to share
+- **Over my dead body:** pick clubs the mod will never help to buy your players
+- Your transfers are remembered after you close the game
+
+![The panel](grafiki/panel_en.png)
+
+![The Transfer Gazette](grafiki/gazette.png)
 
 All versions: [Releases](../../releases)
 
@@ -47,7 +52,7 @@ BepInEx is the small loader that lets the game run mods. It is a separate projec
 1. Download the zip from [Releases](../../releases/latest) and extract **all of it** to any folder, for example your desktop.
 2. Double-click **`INSTALUJ - INSTALL.cmd`**. It finds the game, downloads BepInEx from its authors if you do not have it, and installs the mod.
 3. Start the game and wait. The first start can take a few minutes and a black window with text is normal.
-4. Load your career, press **F6** and pick a level in the MARKET tab. The mod starts switched off.
+4. Load your career, press **F6** and pick a level in the Market tab. The mod starts switched off.
 
 **Windows may show a warning**, because the installer is not signed with a paid certificate. Click *More info* → *Run anyway*. It is plain text: open `instalator\instalator.ps1` in Notepad first if you want to see what it does. It never touches your saves or other mods.
 
@@ -84,8 +89,8 @@ Already have a `BepInEx` folder and a `winhttp.dll` file next to `fm.exe`? Skip 
 
 #### Step 3. Turn it on
 
-1. Start the game, load your career and press **F6**. Click **PL** at the top of the panel to switch to English.
-2. **The mod starts switched off.** Pick a level in the MARKET tab and press Continue for at least one day. Done!
+1. Start the game, load your career and press **F6**. Click **PL** at the bottom of the panel to switch to English.
+2. **The mod starts switched off.** Pick a level in the Market tab and press Continue for at least one day. Done!
 
 #### Something went wrong?
 
@@ -111,12 +116,12 @@ Close the game, back up your save, extract the new zip to any folder and run **`
 | 1 Realistic | Fewer offers, lower fees. A good start |
 | 2 Generous | More clubs, more money |
 | 3 Unleashed | The highest fees |
-| "Game fees" preset | Many offers, for the money the game itself would pay |
-| Custom | Five sliders: clubs, decisions, fees, instalments, wages |
+| "Many bids, game fees" setting | Many offers, for the money the game itself would pay |
+| My profile | Five sliders: clubs, decisions, fees, instalments, wages |
 
-**Regular players** (poor form, 0–39 points) have their own switch: Off, Mild, Active, Hyper.
+**Players without a tag** who are in poor form (0–39 points) have their own switch: Off, Mild, Active, Hyper.
 
-A separate switch, **For sale / Loan**, decides what a player **you tagged yourself** does once you accept an offer for him:
+A separate switch, **Will a tagged player agree to leave**, decides what a player **you tagged yourself** does once you accept an offer for him:
 
 | Setting | Tagged player |
 |---|---|
@@ -124,32 +129,34 @@ A separate switch, **For sale / Loan**, decides what a player **you tagged yours
 | Refuses once | He can break off talks once. After that, or once three clubs have made offers, he agrees to the next one |
 | Agrees | Agrees straight away, even a star |
 
-Until you click it, it follows the regular players switch. Too low a wage or league rules can still stop a move, and some players may get no offers at all.
+Until you click it, it follows the switch for players without a tag. Too low a wage or league rules can still stop a move, and some players may get no offers at all.
 
-**Tags** in the SQUAD tab:
+**Tags:** open a player in the Players tab and click one of three buttons:
 
 | Tag | Effect |
 |---|---|
-| For sale | Puts the player on the transfer list in FM. **The game may accept an offer without asking you** |
-| For loan | Puts him on the loan list. The mod does not help with purchases then |
+| Sell | Puts the player on the transfer list in FM. **The game may accept an offer without asking you** |
+| Loan out | Puts him on the loan list. The mod does not help with purchases then |
 | Untouchable | The mod does not help clubs buy him |
 
 **Tips**
 - Answer all waiting offers. A player usually leaves only when no other offer for him is waiting.
-- In the OFFERS tab, offers from clubs the player wants to join are at the top. If he refuses a club, more money will not change that. Tag him For sale and choose Refuses once or Agrees if you want him gone.
-- The **Report** button also saves a simple page with your sales and loans from this window. You will find it in `FM26_TransferLab_Logs\Reports`.
+- In the Offers tab, offers waiting for your reply are at the top, first from clubs the player wants to join. If he refuses a club, more money will not change that. Tag him Sell and choose Refuses once or Agrees if you want him gone.
+- **The Transfer Gazette:** in the Players tab choose *Window summary*, then *Open the Transfer Gazette*. It opens in your browser. When the window closes, an edition is saved in `FM26_TransferLab_Logs\Reports`.
+- **Over my dead body:** in the Offers or Refusals tab click a club, then *Over my dead body*. The mod stops helping that club, but it can still make an offer on its own. You can lift the ban in the Market tab.
+- **Colours:** in the Market tab, under *Panel colours*. *Restore defaults* brings the original look back.
 - Do not go on holiday while you wait for offers: the game may answer them for you.
 - If the agent asks for a payoff to complete the deal, refusing it can end the transfer. That is a normal FM mechanic.
 
 ### Known limits
 
 - After a game update the mod may stop working until it is updated. It is meant to switch itself off and say so in the panel.
-- Most testing was done on a few saves and in the summer window. The winter window was checked several times, but on one save. Several seasons in a row have not been checked.
+- Most testing was done on a few saves and in the summer window. The winter window was checked several times, but on one save. One test ran for 14 months of game time without errors in the mod, but it says little about transfers in later seasons.
 
 ### Problems and uninstalling
 
 - **F6 does nothing:** check that the three DLL files are in `BepInEx\plugins\FM26.TransferLab` and that BepInEx is installed.
-- **Reporting a bug:** open an [issue](../../issues) and attach `BepInEx\LogOutput.log` and the file from the panel's "Report" button. Look inside first, they can contain your Windows account name.
+- **Reporting a bug:** open an [issue](../../issues) and attach `BepInEx\LogOutput.log` and the file from the panel's "Save report" button. Look inside first, they can contain your Windows account name.
 - **Uninstall:** remove the tags in the panel if you do not want players to stay listed, close the game and run `ODINSTALUJ - UNINSTALL.cmd`, or delete `BepInEx\plugins\FM26.TransferLab`.
 
 The mod sends nothing over the internet. It writes its logs only to `FM26_TransferLab_Logs` in the game folder (about 300 MB).
@@ -167,14 +174,19 @@ W FM26 piłkarz w świetnej formie często nie dostaje żadnych ofert. Mod zmien
 - Sam wybierasz, jak hojny jest rynek: od wyłączonego po „bez hamulców”.
 - Oznaczenia w panelu i listy w FM zgadzają się ze sobą w obie strony.
 
-Mod dotyczy ofert za **Twoich** piłkarzy. Gdy oznaczysz kogoś SPRZEDAJ, mod może też sprawić, że chętniej odejdzie (patrz tryby niżej).
+Mod dotyczy ofert za **Twoich** piłkarzy. Gdy oznaczysz kogoś „Sprzedaj”, mod może też sprawić, że chętniej odejdzie (patrz tryby niżej).
 
-### Co nowego w 0.9.105
+### Co nowego w 0.9.111
 
-- Instalator jednym kliknięciem
-- Osobny przełącznik: jak łatwo odchodzą piłkarze SPRZEDAJ i WYPOŻYCZ
-- Pewniejsze oznaczenia, uczciwsze ceny i lepsze wypożyczenia
-- Zwykłe daty w panelu i strona z podsumowaniem okna transferowego
+- **Nowy panel.** Wszystko o jednym piłkarzu jest w jednym miejscu: kto daje ile, jak ma się to do jego wartości i dlaczego inni zrezygnowali
+- **Twoje kolory:** dwa suwaki zmieniają tło i kolor akcentu panelu
+- **Gazeta transferowa:** pierwsza strona o Twoim oknie, gotowa do pokazania znajomym
+- **Po moim trupie:** wybierz kluby, którym mod nigdy nie pomoże kupić Twoich piłkarzy
+- Mod pamięta transfery także po wyłączeniu gry
+
+![Panel](grafiki/panel_pl.png)
+
+![Gazeta transferowa](grafiki/gazeta.png)
 
 Wszystkie wersje: [Releases](../../releases)
 
@@ -194,7 +206,7 @@ BepInEx to mały program, dzięki któremu gra może uruchamiać mody. To osobny
 1. Pobierz zip z [Releases](../../releases/latest) i rozpakuj **całość** do dowolnego folderu, np. na pulpit.
 2. Kliknij dwa razy **`INSTALUJ - INSTALL.cmd`**. Sam znajdzie grę, pobierze BepInEx od jego autorów, jeśli go nie masz, i wgra moda.
 3. Uruchom grę i poczekaj. Pierwszy start może potrwać kilka minut, a czarne okno z tekstem jest normalne.
-4. Wczytaj karierę, naciśnij **F6** i wybierz poziom w zakładce RYNEK. Mod startuje wyłączony.
+4. Wczytaj karierę, naciśnij **F6** i wybierz poziom w zakładce Rynek. Mod startuje wyłączony.
 
 **Windows może pokazać ostrzeżenie**, bo instalator nie jest podpisany płatnym certyfikatem. Kliknij *Więcej informacji* → *Uruchom mimo to*. To zwykły tekst: możesz najpierw otworzyć `instalator\instalator.ps1` w Notatniku i zobaczyć, co robi. Nie rusza zapisów gry ani innych modów.
 
@@ -232,7 +244,7 @@ Masz już folder `BepInEx` i plik `winhttp.dll` obok `fm.exe`? Przejdź do kroku
 #### Krok 3. Włącz moda
 
 1. Uruchom grę, wczytaj karierę i naciśnij **F6**.
-2. **Mod startuje wyłączony.** Wybierz poziom w zakładce RYNEK i kliknij „Kontynuuj” choć jeden dzień. Gotowe!
+2. **Mod startuje wyłączony.** Wybierz poziom w zakładce Rynek i kliknij „Kontynuuj” choć jeden dzień. Gotowe!
 
 #### Coś nie działa?
 
@@ -258,12 +270,12 @@ Zamknij grę, zrób kopię zapisu, rozpakuj nowy zip do dowolnego folderu i klik
 | 1 Realistyczny | Mniej ofert, niższe kwoty. Dobry na początek |
 | 2 Hojny | Więcej chętnych i pieniędzy |
 | 3 Bez hamulców | Najwyższe kwoty |
-| Profil „Ceny gry” | Dużo ofert za takie pieniądze, jakie dałaby sama gra |
-| Własny | Pięć suwaków: kluby, decyzje, ceny, raty, pensje |
+| Ustawienie „Dużo ofert, ceny gry” | Dużo ofert za takie pieniądze, jakie dałaby sama gra |
+| Mój profil | Pięć suwaków: kluby, decyzje, ceny, raty, pensje |
 
-**Zwykli piłkarze** (słaba forma, 0–39 punktów) mają osobny przełącznik: Wyłączona, Łagodna, Aktywna, Hyper.
+**Piłkarze bez oznaczenia** w słabej formie (0–39 punktów) mają osobny przełącznik: Wyłączona, Łagodna, Aktywna, Hyper.
 
-Osobny przełącznik **SPRZEDAJ/WYPOŻYCZ** decyduje, co zrobi piłkarz, **którego sam oznaczysz**, gdy przyjmiesz za niego ofertę:
+Osobny przełącznik **Czy oznaczony piłkarz zgodzi się odejść** decyduje, co zrobi piłkarz, **którego sam oznaczysz**, gdy przyjmiesz za niego ofertę:
 
 | Ustawienie | Oznaczony piłkarz |
 |---|---|
@@ -271,32 +283,34 @@ Osobny przełącznik **SPRZEDAJ/WYPOŻYCZ** decyduje, co zrobi piłkarz, **któr
 | Raz odmówi | Może raz zerwać rozmowy. Potem, albo gdy oferty złożyły już trzy kluby, godzi się na następny |
 | Godzi się | Zgadza się od razu, także gwiazda |
 
-Dopóki go nie klikniesz, działa tak jak przełącznik zwykłych piłkarzy. Za niska pensja albo zasady ligi dalej mogą zatrzymać transfer, a część piłkarzy może nie dostać żadnej oferty.
+Dopóki go nie klikniesz, działa tak jak przełącznik piłkarzy bez oznaczenia. Za niska pensja albo zasady ligi dalej mogą zatrzymać transfer, a część piłkarzy może nie dostać żadnej oferty.
 
-**Oznaczenia** w zakładce KADRA:
+**Oznaczenia:** otwórz piłkarza w zakładce Piłkarze i kliknij jeden z trzech przycisków:
 
 | Oznaczenie | Skutek |
 |---|---|
-| SPRZEDAJ | Wystawia piłkarza na listę transferową w FM. **Gra może przyjąć ofertę bez pytania** |
-| WYPOŻYCZ | Wystawia na listę wypożyczeń. Mod nie pomaga wtedy w kupnie |
-| NIETYKALNY | Mod nie pomaga klubom go kupić |
+| Sprzedaj | Wystawia piłkarza na listę transferową w FM. **Gra może przyjąć ofertę bez pytania** |
+| Wypożycz | Wystawia na listę wypożyczeń. Mod nie pomaga wtedy w kupnie |
+| Nietykalny | Mod nie pomaga klubom go kupić |
 
 **Wskazówki**
 - Odpowiadaj na wszystkie czekające oferty. Piłkarz zwykle odchodzi dopiero wtedy, gdy nie czeka już żadna inna.
-- W zakładce OFERTY na górze są kluby, do których piłkarz chce iść. Gdy klubowi odmawia, większa kwota tego nie zmieni. Jeśli chcesz się go pozbyć, oznacz go SPRZEDAJ i wybierz „Raz odmówi” albo „Godzi się”.
-- Przycisk **Raport** zapisuje też prostą stronę z Twoimi sprzedażami i wypożyczeniami z tego okna. Znajdziesz ją w `FM26_TransferLab_Logs\Reports`.
+- W zakładce Oferty na górze są te, które czekają na Twoją odpowiedź, najpierw od klubów, do których piłkarz chce iść. Gdy klubowi odmawia, większa kwota tego nie zmieni. Jeśli chcesz się go pozbyć, oznacz go „Sprzedaj” i wybierz „Raz odmówi” albo „Godzi się”.
+- **Gazeta transferowa:** w zakładce Piłkarze wybierz *Podsumowanie okna* i kliknij *Otwórz gazetę transferową*. Otworzy się w przeglądarce. Po zamknięciu okna wydanie zapisuje się w `FM26_TransferLab_Logs\Reports`.
+- **Po moim trupie:** w zakładce Oferty albo Odmowy kliknij klub, a potem *Po moim trupie*. Mod przestaje mu pomagać, ale klub nadal może złożyć ofertę sam z siebie. Zakaz zdejmiesz w zakładce Rynek.
+- **Kolory:** w zakładce Rynek, pod *Wygląd panelu*. *Przywróć domyślne* wraca do pierwotnego wyglądu.
 - Nie jedź na urlop, gdy czekasz na oferty: gra może odpowiedzieć na nie za Ciebie.
 - Gdy agent prosi o odprawę, żeby dopiąć transfer, odmowa może go zerwać. To zwykła mechanika FM.
 
 ### Znane ograniczenia
 
 - Po aktualizacji gry mod może przestać działać, dopóki sam nie zostanie zaktualizowany. Powinien się wtedy wyłączyć i napisać o tym w panelu.
-- Większość testów była na kilku zapisach i w letnim oknie. Zimowe okno sprawdziliśmy kilka razy, ale na jednym zapisie, a kilku sezonów z rzędu wcale.
+- Większość testów była na kilku zapisach i w letnim oknie. Zimowe okno sprawdziliśmy kilka razy, ale na jednym zapisie, a jeden test trwał 14 miesięcy czasu gry bez błędów moda. O transferach w kolejnych sezonach mówi jednak niewiele.
 
 ### Problemy i odinstalowanie
 
 - **F6 nic nie robi:** sprawdź, czy trzy pliki DLL są w `BepInEx\plugins\FM26.TransferLab` i czy masz BepInEx.
-- **Zgłaszanie błędu:** otwórz [issue](../../issues) i dołącz `BepInEx\LogOutput.log` oraz plik z przycisku „Raport”. Zajrzyj do nich najpierw, mogą zawierać nazwę Twojego konta Windows.
+- **Zgłaszanie błędu:** otwórz [issue](../../issues) i dołącz `BepInEx\LogOutput.log` oraz plik z przycisku „Zapisz raport”. Zajrzyj do nich najpierw, mogą zawierać nazwę Twojego konta Windows.
 - **Odinstalowanie:** zdejmij oznaczenia w panelu, jeśli piłkarze nie mają zostać na listach, zamknij grę i kliknij `ODINSTALUJ - UNINSTALL.cmd` albo usuń `BepInEx\plugins\FM26.TransferLab`.
 
 Mod niczego nie wysyła do internetu. Zapisuje logi tylko w folderze `FM26_TransferLab_Logs` w folderze gry (ok. 300 MB).
